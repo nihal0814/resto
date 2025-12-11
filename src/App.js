@@ -1,24 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout'; 
+
+// --- PAGE IMPORTS ---
+import HomePage from './pages/HomePage';
+import RestaurantPage from './pages/RestaurantPage';
+import CartPage from './pages/CartPage';
+import OrderHistoryPage from './pages/OrderHistoryPage';
+import AdminPage from './pages/AdminPage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import ProfilePage from './pages/ProfilePage';
+// If the line below gives an error, DELETE IT (you might not have created this file yet)
+import NotFoundPage from './pages/NotFoundPage'; 
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/restaurant/:id" element={<RestaurantPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/my-orders" element={<OrderHistoryPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        
+        {/* If the line below gives an error, DELETE IT */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Layout>
   );
 }
 
